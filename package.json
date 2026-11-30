@@ -10,10 +10,16 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxtjs/supabase": "^2.1.0",
+    "@supabase/server": "^1.9.2",
     "@tailwindcss/vite": "^4.3.5",
+    "h3": "^2.0.8",
     "nuxt": "^4.6.4",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }

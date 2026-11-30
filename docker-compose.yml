@@ -6,6 +6,8 @@ services:
     container_name: nuxt-web
     ports:
       - "3000:3000"
+    env_file:
+      - .env
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
@@ -13,6 +15,13 @@ services:
       NUXT_PUBLIC_SITE_NAME: ${NUXT_PUBLIC_SITE_NAME:-Acme Digital}
       NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-http://localhost:3000}
       NUXT_API_BASE_URL: http://vuelab-api:4000
+      NUXT_SUPABASE_URL: ${SUPABASE_URL}
+      NUXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_KEY: ${SUPABASE_KEY}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
+      NUXT_SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
+      NUXT_SUPABASE_SECRET_KEY: ${NUXT_SUPABASE_SECRET_KEY:-${SUPABASE_SERVICE_KEY}}
     networks:
       - app-net
     restart: unless-stopped

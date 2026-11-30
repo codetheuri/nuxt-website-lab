@@ -2,6 +2,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  modules: ['@nuxtjs/supabase'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
@@ -9,10 +10,20 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rolldownOptions: {
+        external: ['h3'],
+      },
+    },
+  },
+
+  supabase: {
+    redirect: false,
   },
 
   runtimeConfig: {
     apiBaseUrl: 'http://vuelab-api:4000',
+    supabaseServiceKey: '',
     public: {
       siteName: 'Acme Digital',
       siteUrl: 'http://localhost:3000',
